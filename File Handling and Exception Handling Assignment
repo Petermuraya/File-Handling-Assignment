@@ -1,0 +1,35 @@
+# File Reader and Writer with Error Handling
+
+# Step 1: Ask the user for the file name
+filename = input("Enter the name of the file you want to read: ")
+
+try:
+    # Step 2: Try opening the file
+    file = open(filename, "r")        # open in read mode
+    content = file.read()             # read everything
+    file.close()                      # close after reading
+
+    # Step 3: Modify the content a little (make it uppercase)
+    modified_content = content.upper()
+
+    # Step 4: Save into a new file
+    new_filename = "copy_" + filename
+    new_file = open(new_filename, "w")   # open in write mode
+    new_file.write(modified_content)     # write modified text
+    new_file.close()
+
+    # Step 5: Tell the user
+    print("File read successfully!")
+    print("Modified copy saved as:", new_filename)
+
+except FileNotFoundError:
+    # This runs if the file does not exist
+    print("Oops! The file was not found. Please check the name and try again.")
+
+except PermissionError:
+    # This runs if we don't have permission to open the file
+    print("Sorry, you don’t have permission to open this file.")
+
+except Exception as e:
+    # Catch any other unexpected error
+    print("Something went wrong:", e)
